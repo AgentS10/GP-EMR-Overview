@@ -127,6 +127,62 @@ The code base is about 48,000 lines of Java and 53,000 lines of TypeScript.
 |---|---|
 | ![Reports](screenshots/15-reports.png) | ![Clinical tools](screenshots/16-clinical-tools.png) |
 
+## Interactive 3D diagrams
+
+The doctor can mark findings straight onto 3D models during the examination.
+Clicking a part (or choosing it from the list) opens a short list of findings
+for that part, such as tenderness or guarding for an abdominal region, or
+decay or a filling for a tooth. Marked findings are saved to the patient's
+record. The models can be turned and zoomed, and
+each has fixed views (front, back, sides).
+
+| Abdomen, nine regions | Teeth, FDI dental chart |
+|---|---|
+| ![Abdomen](screenshots/diagrams/d01-abdomen.png) | ![Teeth](screenshots/diagrams/d07-teeth.png) |
+
+| Skeleton, every bone by name | Hand, each finger segment |
+|---|---|
+| ![Skeleton](screenshots/diagrams/d08-skeleton.png) | ![Right hand](screenshots/diagrams/d06-right-hand.png) |
+
+| Eyes | Breasts and armpits |
+|---|---|
+| ![Eyes](screenshots/diagrams/d02-eyes.png) | ![Breasts](screenshots/diagrams/d05-breasts.png) |
+
+| Outer ear | Eardrums, as seen through an otoscope |
+|---|---|
+| ![Ears](screenshots/diagrams/d03-ears.png) | ![Eardrums](screenshots/diagrams/d04-eardrums.png) |
+
+The Assessments page adds a pain map (front and back, 2D or 3D, with a pain
+scale for each area) and a range-of-motion tool for measuring joint angles.
+
+| Pain map | Range of motion |
+|---|---|
+| ![Pain map](screenshots/diagrams/a01-pain-map.png) | ![Range of motion](screenshots/diagrams/a02-goniometer.png) |
+
+## Guideline-based clinical tools
+
+Each tool follows a published guideline, and its result is saved to the
+patient's record. The guideline is named on the tool so the doctor can see
+where the advice comes from.
+
+| Dengue, Sri Lanka Ministry of Health adult guideline (2024) | Growth, WHO child growth standards |
+|---|---|
+| ![Dengue](screenshots/diagrams/t01-dengue.png) | ![Growth chart](screenshots/diagrams/t02-growth.png) |
+
+![CHA2DS2-VASc stroke risk in AF](screenshots/diagrams/t04-heart-risk-af.png)
+
+Guidelines and standards used across the system:
+
+- Sri Lanka Ministry of Health: management of dengue in adults (2024)
+- NICE NG19 (diabetic foot problems) and IWGDF 2023 (diabetes-related foot disease)
+- NICE NG250 (pneumonia, CURB-65), NICE NG84 (sore throat, Centor and FeverPAIN)
+  and NICE NG158 (venous thromboembolism, Wells score)
+- Royal College of Physicians NEWS2
+- WHO 2019 cardiovascular risk charts and the ACC/AHA ASCVD score
+- Sri Lanka Medical Council guidance on medical certificates
+- Ministry of Health National Digital Health Guidelines and Standards (NDHGS 2.0)
+- Personal Data Protection Act No. 9 of 2022 and its 2025 amendment
+
 ## Author
 
 M.S.M. Sajidh, BSc (Hons) Software Engineering
