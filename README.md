@@ -94,7 +94,7 @@ The code base is about 62,000 lines of Java and 60,000 lines of TypeScript.
   each staff login limited action by action if needed (for example, book but
   not delete appointments); the server refuses whatever was taken away
 - Two-factor sign-in, screen lock, sign-in that ends after a set number of
-  hours, and sign-in tokens kept out of reach of page scripts
+  hours, and the long-lived sign-in token kept out of reach of page scripts
 - A sealed audit trail of who opened, printed or changed which record, which
   shows if an entry was altered or removed, and a security page for the owner
 - Automatic backups with documents and photos, and one-click restore
