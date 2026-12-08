@@ -32,15 +32,17 @@ in the visit.
 - Frontend: Next.js 15, React 19, TypeScript, React Query, Zustand, Tailwind CSS
 - 3D foot and body diagrams in three.js, with models prepared in Blender
 - HL7 FHIR R4 export (Patient, Observation, Condition and a full patient
-  record), with SNOMED CT and LOINC codes
+  record with its documents and photos), with SNOMED CT and LOINC codes
+- Live updates between the clinic's computers (server-sent events), with
+  protection against two computers saving over each other's changes
 - An optional diabetic foot ulcer image classifier served by a small FastAPI
   service (research use only)
 - A Windows installer that sets up PostgreSQL, the backend and the web app as
   services
-- Tests: 376 backend tests, and over 6,000 automated checks of the clinical
+- Tests: 421 backend tests, and over 6,000 automated checks of the clinical
   scores against the expected answers, run in GitHub Actions
 
-The code base is about 48,000 lines of Java and 53,000 lines of TypeScript.
+The code base is about 62,000 lines of Java and 60,000 lines of TypeScript.
 
 ## Main features
 
@@ -50,6 +52,10 @@ The code base is about 48,000 lines of Java and 53,000 lines of TypeScript.
 - Appointments with each doctor's free times, a token queue and a
   waiting-room display that calls tokens aloud
 - Doctor timetables, visiting consultants and their fee shares
+- Each patient's appointment history: how every visit ended, the next one
+  booked from there, printed
+- A check-in at reception appears on the doctor's screen in about half a
+  second; a record changed on two computers at once is caught, not overwritten
 
 **Clinical records**
 - SOAP notes with vitals, grouped investigations, templates and dictation
@@ -66,7 +72,13 @@ The code base is about 48,000 lines of Java and 53,000 lines of TypeScript.
 - Ulcers marked on the model with Wagner and University of Texas grades,
   IWGDF/IDSA infection grade, WIfI and SINBAD scores
 - IWGDF risk category and NICE NG19 referral advice shown as the exam is filled in
-- Wound photos measured and compared visit to visit
+- Wounds painted on the 3D foot: the wound's area and its tissue (black,
+  slough, granulation, new skin, pus), measured along the skin in cm² and
+  length x width
+- Wound photos measured and compared visit to visit, with a healing chart for
+  each wound that flags one not halved in four weeks
+- Dressing visits: the dressings used, what came from stock goes onto the
+  patient's next bill, and a reminder for the next dressing
 
 **Prescribing, pharmacy and billing**
 - Prescriptions from stock with allergy, drug interaction and drug-condition
@@ -75,13 +87,24 @@ The code base is about 48,000 lines of Java and 53,000 lines of TypeScript.
 - Lab orders with results and normal ranges, referral letters
 - Bills from everything unbilled in the visit, part payments, daily cash
   summary and monthly reports
+- Reports, bills, stock and the patient list saved as Excel files
 
 **Security and records**
-- Role-based access for doctors, nurses, reception, billing and pharmacy
-- Two-factor sign-in, screen lock and an audit trail of who opened which record
+- Role-based access for doctors, nurses, reception, billing and pharmacy, and
+  each staff login limited action by action if needed (for example, book but
+  not delete appointments); the server refuses whatever was taken away
+- Two-factor sign-in, screen lock, sign-in that ends after a set number of
+  hours, and sign-in tokens kept out of reach of page scripts
+- A sealed audit trail of who opened, printed or changed which record, which
+  shows if an entry was altered or removed, and a security page for the owner
 - Automatic backups with documents and photos, and one-click restore
 - Privacy notice and patient record export under Sri Lanka's Personal Data
   Protection Act No. 9 of 2022
+
+**Day to day**
+- Each staff member arranges their own dashboard
+- Dates written the clinic's way, and Sinhala and Tamil letters that look the
+  same on every computer (the fonts come with the system)
 
 ## Screenshots
 
@@ -94,6 +117,10 @@ The code base is about 48,000 lines of Java and 53,000 lines of TypeScript.
 | Patient record | Appointments |
 |---|---|
 | ![Patient record](screenshots/03-patient-record.png) | ![Appointments](screenshots/04-appointments.png) |
+
+| One patient's appointment history | Arranging your own dashboard |
+|---|---|
+| ![Appointment history](screenshots/22-appointment-history.png) | ![Dashboard arrange](screenshots/21-dashboard-arrange.png) |
 
 ### Consultation
 
@@ -111,6 +138,17 @@ The code base is about 48,000 lines of Java and 53,000 lines of TypeScript.
 |---|---|
 | ![Foot examination](screenshots/11-foot-examination.png) | ![Right foot ulcer](screenshots/11b-foot-right-ulcer.png) |
 
+A wound painted on the foot: the wound area first, then the tissue inside it,
+measured as it is painted.
+
+![Wound painted on the 3D foot](screenshots/17-painted-wound.png)
+
+### Wound care
+
+| Healing chart for each wound | Dressing visit |
+|---|---|
+| ![Healing charts](screenshots/18-healing-charts.png) | ![Dressing visit](screenshots/19-dressing-visit.png) |
+
 ### Long-term care
 
 | Vaccinations due | Diabetes recall list |
@@ -126,6 +164,13 @@ The code base is about 48,000 lines of Java and 53,000 lines of TypeScript.
 | Reports | Clinical tools |
 |---|---|
 | ![Reports](screenshots/15-reports.png) | ![Clinical tools](screenshots/16-clinical-tools.png) |
+
+### Staff permissions
+
+What one staff login can do, action by action, starting from a ready-made set
+such as Receptionist, Nurse or Cashier.
+
+![Staff permissions](screenshots/20-staff-permissions.png)
 
 ## Interactive 3D diagrams
 
