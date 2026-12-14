@@ -39,7 +39,7 @@ in the visit.
   service (research use only)
 - A Windows installer that sets up PostgreSQL, the backend and the web app as
   services
-- Tests: 421 backend tests, and over 6,000 automated checks of the clinical
+- Tests: 433 backend tests, and over 6,000 automated checks of the clinical
   scores against the expected answers, run in GitHub Actions
 
 The code base is about 62,000 lines of Java and 60,000 lines of TypeScript.
@@ -56,12 +56,22 @@ The code base is about 62,000 lines of Java and 60,000 lines of TypeScript.
   booked from there, printed
 - A check-in at reception appears on the doctor's screen in about half a
   second; a record changed on two computers at once is caught, not overwritten
+- Tasks for the team: a job for one staff login or anyone ("phone the lab about
+  the FBC report by Friday"), about a patient if needed, with a date or marked
+  urgent; each login sees what is due for them, and done tasks keep who did
+  them, when and what was done
 
 **Clinical records**
 - SOAP notes with vitals, grouped investigations, templates and dictation
 - Scores worked out from the note: BMI, eGFR (CKD-EPI), NEWS2 and 10-year
   heart risk (WHO 2019 chart and ACC/AHA ASCVD)
 - Diabetes review with a recall list of patients due for checks
+- Patient lists by condition or medicine ("hypertension" and "HTN" find the
+  same patients), narrowed by age, sex and last visit, each patient shown with
+  why they are on the list; printed, saved as Excel or given one reminder
+- Blood tests due for medicines: kidney function for metformin, potassium for
+  an ACE inhibitor, INR for warfarin and others for twelve medicine groups, at
+  the NHS Specialist Pharmacy Service intervals, with a list of everyone due
 - Vaccinations with batch, site and the next dose due
 - Clinical tools: dengue (Sri Lankan 2024 guideline), CURB-65, Centor,
   FeverPAIN, PHQ-9, GAD-7 and others
@@ -103,6 +113,8 @@ The code base is about 62,000 lines of Java and 60,000 lines of TypeScript.
 
 **Day to day**
 - Each staff member arranges their own dashboard
+- Every list's columns can be moved, widened, hidden and reset, and each
+  computer keeps its own layout
 - Dates written the clinic's way, and Sinhala and Tamil letters that look the
   same on every computer (the fonts come with the system)
 
@@ -121,6 +133,15 @@ The code base is about 62,000 lines of Java and 60,000 lines of TypeScript.
 | One patient's appointment history | Arranging your own dashboard |
 |---|---|
 | ![Appointment history](screenshots/22-appointment-history.png) | ![Dashboard arrange](screenshots/21-dashboard-arrange.png) |
+
+| Tasks for the team | Patient list by condition |
+|---|---|
+| ![Tasks](screenshots/23-tasks.png) | ![Patient lists](screenshots/24-patient-lists.png) |
+
+Any list's columns can be rearranged; right-click the headings to hide, fit or
+reset them.
+
+![Arranging a list's columns](screenshots/26-arrange-columns.png)
 
 ### Consultation
 
@@ -154,6 +175,11 @@ measured as it is painted.
 | Vaccinations due | Diabetes recall list |
 |---|---|
 | ![Vaccinations](screenshots/10-vaccinations.png) | ![Diabetes recall](screenshots/12-diabetes-recall.png) |
+
+Blood tests a patient's medicines need: what for, how often, when last done,
+the result and when next due.
+
+![Medicine monitoring](screenshots/25-medicine-monitoring.png)
 
 ### Billing, pharmacy and reports
 
@@ -224,6 +250,8 @@ Guidelines and standards used across the system:
   and NICE NG158 (venous thromboembolism, Wells score)
 - Royal College of Physicians NEWS2
 - WHO 2019 cardiovascular risk charts and the ACC/AHA ASCVD score
+- NHS Specialist Pharmacy Service medicines monitoring, the BNF and NICE NG28
+  (blood tests for medicines)
 - Sri Lanka Medical Council guidance on medical certificates
 - Ministry of Health National Digital Health Guidelines and Standards (NDHGS 2.0)
 - Personal Data Protection Act No. 9 of 2022 and its 2025 amendment
