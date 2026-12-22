@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2937">
+  <title>How GP EMR fits together</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#245c9e"/>
+    </marker>
+    <marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="640" fill="#f4f6f8"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#1b3559">How GP EMR fits together</text>
+  <text x="30" y="62" fill="#6b7280">One clinic computer holds everything. Every other computer, tablet or phone on the clinic network uses it through a browser.</text>
+
+  <!-- the clinic's server computer -->
+  <rect x="350" y="95" width="300" height="300" rx="10" fill="#ffffff" stroke="#245c9e" stroke-width="2"/>
+  <text x="370" y="122" font-size="16" font-weight="700" fill="#245c9e">The clinic's main computer</text>
+  <text x="370" y="141" fill="#6b7280">The installer adds three Windows services</text>
+  <rect x="370" y="152" width="260" height="46" rx="6" fill="#dce9f7"/>
+  <text x="382" y="171" font-weight="600">Screens (web)</text>
+  <text x="382" y="189" fill="#374151">Port 3001 - what every browser opens</text>
+  <rect x="370" y="206" width="260" height="62" rx="6" fill="#dce9f7"/>
+  <text x="382" y="225" font-weight="600">GP EMR server</text>
+  <text x="382" y="243" fill="#374151">Port 8082 - logins, safety checks, audit,</text>
+  <text x="382" y="260" fill="#374151">live updates to every open screen</text>
+  <rect x="370" y="276" width="260" height="62" rx="6" fill="#eef2f7" stroke="#c7d2e0"/>
+  <text x="382" y="297" font-weight="600">PostgreSQL 17 (comes with it)</text>
+  <text x="382" y="315" fill="#374151">Port 5433 - records, stock, bills,</text>
+  <text x="382" y="332" fill="#374151">documents and photos, the licence</text>
+  <text x="370" y="362" fill="#374151">Works with no internet: the licence</text>
+  <text x="370" y="380" fill="#374151">is checked on this computer.</text>
+
+  <!-- reception -->
+  <rect x="40" y="105" width="230" height="110" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="58" y="131" font-size="15" font-weight="700">Reception</text>
+  <text x="58" y="152" fill="#374151">Registration, queue, bills,</text>
+  <text x="58" y="170" fill="#374151">reminders - a browser and a</text>
+  <text x="58" y="188" fill="#374151">reception login</text>
+  <line x1="270" y1="160" x2="348" y2="172" stroke="#245c9e" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <!-- doctor's room -->
+  <rect x="40" y="245" width="230" height="110" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="58" y="271" font-size="15" font-weight="700">Doctor's room</text>
+  <text x="58" y="292" fill="#374151">Notes, prescriptions with the</text>
+  <text x="58" y="310" fill="#374151">safety checks, 3D diagrams,</text>
+  <text x="58" y="328" fill="#374151">wound photos</text>
+  <line x1="270" y1="300" x2="348" y2="240" stroke="#245c9e" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="310" y="226" text-anchor="middle" font-size="11" fill="#245c9e">clinic network</text>
+
+  <!-- more -->
+  <rect x="730" y="105" width="230" height="110" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="748" y="131" font-size="15" font-weight="700">Pharmacy, nurse, lab</text>
+  <text x="748" y="152" fill="#374151">Each login sees only the</text>
+  <text x="748" y="170" fill="#374151">pages and buttons allowed</text>
+  <text x="748" y="188" fill="#374151">for it (Admin &gt; Staff)</text>
+  <line x1="730" y1="160" x2="652" y2="172" stroke="#245c9e" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <rect x="730" y="245" width="230" height="110" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="748" y="271" font-size="15" font-weight="700">Tablets and phones</text>
+  <text x="748" y="292" fill="#374151">The same screens, sized for</text>
+  <text x="748" y="310" fill="#374151">a small screen</text>
+    <line x1="730" y1="300" x2="652" y2="240" stroke="#245c9e" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <!-- backups -->
+  <rect x="350" y="430" width="300" height="120" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="370" y="456" font-size="15" font-weight="700">Backups</text>
+  <text x="370" y="477" fill="#374151">Database and documents together (Admin &gt;</text>
+  <text x="370" y="495" fill="#374151">Backup); a backup before every upgrade, the</text>
+  <text x="370" y="513" fill="#374151">last five kept. Copy them off the computer:</text>
+  <text x="370" y="531" fill="#374151">a USB drive or another disk.</text>
+  <line x1="500" y1="397" x2="500" y2="428" stroke="#9ca3af" stroke-width="2" marker-end="url(#grey)"/>
+
+  <!-- optional -->
+  <rect x="730" y="430" width="230" height="120" rx="10" fill="#ffffff" stroke="#c7d2e0" stroke-dasharray="6 4"/>
+  <text x="748" y="456" font-size="15" font-weight="700">Optional</text>
+  <text x="748" y="477" fill="#374151">Text-message reminders</text>
+  <text x="748" y="495" fill="#374151">(need an SMS gateway, internet)</text>
+  <text x="748" y="519" fill="#374151">Wound photo AI - research</text>
+  <text x="748" y="537" fill="#374151">only, off unless switched on</text>
+  <line x1="728" y1="490" x2="652" y2="330" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#grey)"/>
+
+  <rect x="40" y="430" width="230" height="120" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="58" y="456" font-size="15" font-weight="700">Sharing a record</text>
+  <text x="58" y="477" fill="#374151">Referral letters, printouts and</text>
+  <text x="58" y="495" fill="#374151">the patient's whole record as</text>
+  <text x="58" y="513" fill="#374151">FHIR (Privacy Act requests);</text>
+  <text x="58" y="531" fill="#374151">every print and export audited</text>
+
+  <text x="30" y="600" fill="#6b7280">Ports are the installer's; another computer opens http://&lt;main computer's name&gt;:3001; the main computer must be on.</text>
+</svg>

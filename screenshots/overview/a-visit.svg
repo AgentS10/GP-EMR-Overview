@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2937">
+  <title>A visit, from the front desk to the bill and after</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#245c9e"/>
+    </marker>
+    <marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#f4f6f8"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#1b3559">A visit, from the front desk to the bill and after</text>
+  <text x="30" y="62" fill="#6b7280">Who does each step (in brackets), and what moves on to the next without being typed again.</text>
+
+  <!-- row of steps -->
+  <rect x="30" y="90" width="170" height="150" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="46" y="116" font-size="15" font-weight="700">1. Front desk</text>
+  <text x="46" y="134" fill="#6b7280">(reception)</text>
+  <text x="46" y="158" fill="#374151">Find or register the</text>
+  <text x="46" y="176" fill="#374151">patient; booking or</text>
+  <text x="46" y="194" fill="#374151">walk-in; a token</text>
+  <text x="46" y="212" fill="#374151">number</text>
+  <line x1="200" y1="165" x2="226" y2="165" stroke="#245c9e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="228" y="90" width="170" height="150" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="244" y="116" font-size="15" font-weight="700">2. Vitals</text>
+  <text x="244" y="134" fill="#6b7280">(nurse)</text>
+  <text x="244" y="158" fill="#374151">BP, pulse, SpO2,</text>
+  <text x="244" y="176" fill="#374151">temperature; NEWS2</text>
+  <text x="244" y="194" fill="#374151">moves a sick patient</text>
+  <text x="244" y="212" fill="#374151">up the queue</text>
+  <line x1="398" y1="165" x2="424" y2="165" stroke="#245c9e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="426" y="90" width="170" height="150" rx="10" fill="#dce9f7" stroke="#245c9e" stroke-width="2"/>
+  <text x="442" y="116" font-size="15" font-weight="700" fill="#245c9e">3. The doctor</text>
+  <text x="442" y="134" fill="#6b7280">(doctor)</text>
+  <text x="442" y="158" fill="#374151">The note (vitals filled</text>
+  <text x="442" y="176" fill="#374151">in), allergies in red,</text>
+  <text x="442" y="194" fill="#374151">clinical tools, 3D</text>
+  <text x="442" y="212" fill="#374151">diagrams, wounds</text>
+  <line x1="596" y1="165" x2="622" y2="165" stroke="#245c9e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="624" y="90" width="170" height="150" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="640" y="116" font-size="15" font-weight="700">4. Orders</text>
+  <text x="640" y="134" fill="#6b7280">(doctor)</text>
+  <text x="640" y="158" fill="#374151">Prescriptions (the</text>
+  <text x="640" y="176" fill="#374151">safety checks), tests,</text>
+  <text x="640" y="194" fill="#374151">referral letter,</text>
+  <text x="640" y="212" fill="#374151">certificate</text>
+  <line x1="794" y1="165" x2="820" y2="165" stroke="#245c9e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="822" y="90" width="150" height="150" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="838" y="116" font-size="15" font-weight="700">5. The bill</text>
+  <text x="838" y="134" fill="#6b7280">(billing, pharmacy)</text>
+  <text x="838" y="158" fill="#374151">Everything unbilled</text>
+  <text x="838" y="176" fill="#374151">on one invoice;</text>
+  <text x="838" y="194" fill="#374151">medicines given,</text>
+  <text x="838" y="212" fill="#374151">stock comes off</text>
+
+  <!-- what carries forward -->
+  <rect x="30" y="280" width="942" height="110" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="46" y="306" font-size="15" font-weight="700">On the patient's record afterwards</text>
+  <text x="46" y="330" fill="#374151">Visits, trends with the usual targets (blood pressure, HbA1c, sugar, weight, eGFR), prescriptions, lab results,</text>
+  <text x="46" y="350" fill="#374151">referrals, wound photos and healing charts, bills - and an audit trail of who opened, printed or changed what.</text>
+  <text x="46" y="370" fill="#374151">Only the pages and buttons allowed for each login are shown.</text>
+  <line x1="511" y1="242" x2="511" y2="278" stroke="#9ca3af" stroke-width="2" marker-end="url(#grey)"/>
+
+  <!-- follow ups -->
+  <rect x="30" y="420" width="300" height="110" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="46" y="446" font-size="15" font-weight="700">Reminders</text>
+  <text x="46" y="468" fill="#374151">"Bring the FBC report in 3 days", the next</text>
+  <text x="46" y="486" fill="#374151">dressing, the next vaccine - with who came</text>
+  <text x="46" y="504" fill="#374151">and who didn't</text>
+
+  <rect x="351" y="420" width="300" height="110" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="367" y="446" font-size="15" font-weight="700">Lists to call people back</text>
+  <text x="367" y="468" fill="#374151">Diabetes checks due, blood tests the</text>
+  <text x="367" y="486" fill="#374151">medicines need, repeat medicines about</text>
+  <text x="367" y="504" fill="#374151">to run out, patients by condition</text>
+
+  <rect x="672" y="420" width="300" height="110" rx="10" fill="#ffffff" stroke="#c7d2e0"/>
+  <text x="688" y="446" font-size="15" font-weight="700">The team</text>
+  <text x="688" y="468" fill="#374151">Tasks for a login or anyone ("phone the</text>
+  <text x="688" y="486" fill="#374151">lab about this report"), staff messages,</text>
+  <text x="688" y="504" fill="#374151">the day's summary and cash</text>
+  <line x1="180" y1="392" x2="180" y2="418" stroke="#9ca3af" stroke-width="2" marker-end="url(#grey)"/>
+  <line x1="501" y1="392" x2="501" y2="418" stroke="#9ca3af" stroke-width="2" marker-end="url(#grey)"/>
+  <line x1="822" y1="392" x2="822" y2="418" stroke="#9ca3af" stroke-width="2" marker-end="url(#grey)"/>
+</svg>

@@ -11,9 +11,9 @@ This repository is a showcase. It holds screenshots and a description of the
 software. The source code is in a private repository, and I can give reviewers
 read access on request.
 
-All patient data in the screenshots is fictional. "Demo Sample Patient" was
-entered for these screenshots, and the other names come from the system's
-built-in demo data set.
+All patient data in the screenshots is fictional. Some patients were entered
+for these screenshots, and the other names come from the system's built-in
+demo data set.
 
 ## How it is used
 
@@ -25,6 +25,10 @@ sick patient up the queue. The doctor writes the note, prescribes from the
 pharmacy's stock and orders tests. The bill is then made from everything done
 in the visit.
 
+![How GP EMR fits together on a clinic network](screenshots/overview/how-gp-emr-fits.svg)
+
+![A visit, from the front desk to the bill and after](screenshots/overview/a-visit.svg)
+
 ## Tech stack
 
 - Backend: Java 17, Spring Boot 3.5, Spring Security with JWT and optional
@@ -34,15 +38,16 @@ in the visit.
 - HL7 FHIR R4 export (Patient, Observation, Condition and a full patient
   record with its documents and photos), with SNOMED CT and LOINC codes
 - Live updates between the clinic's computers (server-sent events), with
-  protection against two computers saving over each other's changes
+  protection against two computers saving over each other's changes; only the
+  browser tab in use keeps the connection open, so many tabs work side by side
 - An optional diabetic foot ulcer image classifier served by a small FastAPI
   service (research use only)
 - A Windows installer that sets up PostgreSQL, the backend and the web app as
   services
-- Tests: 433 backend tests, and over 6,000 automated checks of the clinical
+- Tests: 447 backend tests, and over 6,000 automated checks of the clinical
   scores against the expected answers, run in GitHub Actions
 
-The code base is about 62,000 lines of Java and 60,000 lines of TypeScript.
+The code base is about 66,000 lines of Java and 62,000 lines of TypeScript.
 
 ## Main features
 
@@ -65,7 +70,10 @@ The code base is about 62,000 lines of Java and 60,000 lines of TypeScript.
 - SOAP notes with vitals, grouped investigations, templates and dictation
 - Scores worked out from the note: BMI, eGFR (CKD-EPI), NEWS2 and 10-year
   heart risk (WHO 2019 chart and ACC/AHA ASCVD)
-- Diabetes review with a recall list of patients due for checks
+- Diabetes review with a recall list of patients due for checks, each result
+  shown against its target (HbA1c, NICE NG28; blood pressure, NICE NG136)
+- Trends of blood pressure, weight, HbA1c, sugar and kidney function over the
+  visits, with the usual targets drawn on, printed on the letterhead
 - Patient lists by condition or medicine ("hypertension" and "HTN" find the
   same patients), narrowed by age, sex and last visit, each patient shown with
   why they are on the list; printed, saved as Excel or given one reminder
@@ -85,6 +93,8 @@ The code base is about 62,000 lines of Java and 60,000 lines of TypeScript.
 - Wounds painted on the 3D foot: the wound's area and its tissue (black,
   slough, granulation, new skin, pus), measured along the skin in cm² and
   length x width
+- The wound's place chosen on a body map (for a foot: toe, heel, sole...), so
+  one wound always has the same name
 - Wound photos measured and compared visit to visit, with a healing chart for
   each wound that flags one not halved in four weeks
 - Dressing visits: the dressings used, what came from stock goes onto the
@@ -92,7 +102,15 @@ The code base is about 62,000 lines of Java and 60,000 lines of TypeScript.
 
 **Prescribing, pharmacy and billing**
 - Prescriptions from stock with allergy, drug interaction and drug-condition
-  warnings
+  warnings, checked again whenever a prescription is changed
+- Dose check against the usual maximum (BNF, BNF for Children, MHRA): one dose
+  and a day's doses, by weight for children, who need a weight from the last
+  month
+- Allergies by medicine group (all penicillins, all NSAIDs), side effects kept
+  apart from allergies, anaphylaxis shown first; a new allergy names any
+  medicine the patient already takes that it covers
+- Printed prescriptions show the allergies and, for a child, the weight
+- Repeat medicines about to run out, so reception can call patients back
 - Pharmacy stock by batch and expiry, counter sales and supplier purchases
 - Lab orders with results and normal ranges, referral letters
 - Bills from everything unbilled in the visit, part payments, daily cash
@@ -134,6 +152,10 @@ The code base is about 62,000 lines of Java and 60,000 lines of TypeScript.
 |---|---|
 | ![Appointment history](screenshots/22-appointment-history.png) | ![Dashboard arrange](screenshots/21-dashboard-arrange.png) |
 
+| Trends with the usual targets | Repeat medicines about to run out |
+|---|---|
+| ![Trends](screenshots/30-trends-targets.png) | ![Repeat medicines](screenshots/29-repeat-medicines.png) |
+
 | Tasks for the team | Patient list by condition |
 |---|---|
 | ![Tasks](screenshots/23-tasks.png) | ![Patient lists](screenshots/24-patient-lists.png) |
@@ -148,6 +170,14 @@ reset them.
 | Clinical note | Prescriptions |
 |---|---|
 | ![Clinical notes](screenshots/06-clinical-notes.png) | ![Prescriptions](screenshots/07-prescriptions.png) |
+
+| Dose checked against a child's weight | A new allergy to a medicine already taken |
+|---|---|
+| ![Dose warning](screenshots/27-dose-warning.png) | ![Allergy already taking](screenshots/28-allergy-already-taking.png) |
+
+Every medicine goes through the same checks before it is saved:
+
+![The checks a medicine goes through before it is saved](screenshots/overview/prescribing-checks.svg)
 
 | Lab orders | Referrals |
 |---|---|
@@ -169,6 +199,10 @@ measured as it is painted.
 | Healing chart for each wound | Dressing visit |
 |---|---|
 | ![Healing charts](screenshots/18-healing-charts.png) | ![Dressing visit](screenshots/19-dressing-visit.png) |
+
+The wound's place picked on a body map; a foot asks which part.
+
+![Body map for the wound's place](screenshots/31-body-map.png)
 
 ### Long-term care
 
@@ -252,6 +286,8 @@ Guidelines and standards used across the system:
 - WHO 2019 cardiovascular risk charts and the ACC/AHA ASCVD score
 - NHS Specialist Pharmacy Service medicines monitoring, the BNF and NICE NG28
   (blood tests for medicines)
+- BNF, BNF for Children and MHRA advice (maximum doses), NICE NG28 and NG136
+  (diabetes and blood pressure targets)
 - Sri Lanka Medical Council guidance on medical certificates
 - Ministry of Health National Digital Health Guidelines and Standards (NDHGS 2.0)
 - Personal Data Protection Act No. 9 of 2022 and its 2025 amendment
